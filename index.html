@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 ශ්‍රේණිය ගණිතය - සංඛ්‍යා රටා | Online ප්‍රශ්න පත්‍රය</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Base Typography & Sinhala Rendering */
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #fffbeb 0%, #fef3c7 38%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    /* Golden Certificate Frame & Shine Accents */
+    .gold-certificate-frame {
+      background: linear-gradient(145deg, #fffdf5 0%, #fef9e7 48%, #fffbeb 100%);
+      border: 8px double #d97706;
+      box-shadow:
+        0 0 0 3px #fbbf24,
+        0 20px 50px -12px rgba(180, 83, 9, 0.28),
+        inset 0 0 36px rgba(251, 191, 36, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gold-shimmer-bar {
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a, #f59e0b, #b45309);
+      background-size: 200% 100%;
+      animation: goldFlow 5s ease infinite;
+    }
+
+    @keyframes goldFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Smooth card transitions */
+    .option-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    /* Print Styling for Clean Certificate Printing */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .gold-certificate-frame {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shrink-0">
+          8
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+            8 ශ්‍රේණිය ගණිතය — සංඛ්‍යා රටා
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-800 font-medium truncate">
+            පළමු පාඩම • Online ප්‍රශ්න පත්‍රය (ප්‍රශ්න 20)
+          </p>
+        </div>
+      </div>
+
+      <!-- Active Student / Progress Pill -->
+      <div id="header-status-pill" class="hidden items-center gap-2 bg-amber-50 border border-amber-300 text-amber-950 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+        <span>👤</span>
+        <span id="header-student-name" class="max-w-[150px] sm:max-w-[220px] truncate"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Message Banner (replaces alert()) -->
+  <div id="toast-banner" class="no-print fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] hidden">
+    <div id="toast-inner" class="rounded-2xl px-4 py-3.5 shadow-xl border text-sm font-semibold flex items-start justify-between gap-3 bg-slate-900 text-white border-slate-700">
+      <span id="toast-message" class="leading-relaxed"></span>
+      <button type="button" onclick="hideToast()" aria-label="Close notification" class="text-slate-300 hover:text-white p-1 rounded-lg font-bold">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- VIEW 1: STUDENT REGISTRATION / START SCREEN -->
+    <section id="start-screen" class="bg-white rounded-3xl shadow-xl border border-amber-200/90 overflow-hidden">
+      <div class="gold-shimmer-bar h-2.5 w-full"></div>
+
+      <div class="p-6 sm:p-10">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold mb-4">
+          <span>📘</span>
+          <span>ගණිතය • 8 ශ්‍රේණිය • පළමු පාඩම</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-3">
+          සංඛ්‍යා රටා — Online ප්‍රශ්න පත්‍රය
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          පහත උපමාතෘකා 5 ඔස්සේ සකස් කරන ලද බහුවරණ ප්‍රශ්න <strong>20</strong> කින් සමන්විත මෙම ප්‍රශ්න පත්‍රය සම්පූර්ණ කර, ඔබගේ ලකුණු මට්ටම අනුව <strong>රන්වන් සහතික පත්‍රයක්</strong> ලබා ගන්න.
+        </p>
+
+        <!-- 5 Subtopics Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">පද අතර වෙනස සෙවීම (ප්‍රශ්න 4)</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">පළමු පදය හා වෙනස දී මුල් පද 4 සෙවීම (ප්‍රශ්න 4)</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">ගුණාකාරවල / රටාවේ සාධාරණ පදය සෙවීම (ප්‍රශ්න 4)</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">සාධාරණ පදය දී අදාළ පදය සෙවීම (ප්‍රශ්න 4)</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3 sm:col-span-2">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <div class="text-xs sm:text-sm font-semibold text-slate-800">සාධාරණ පදය හා පදයක් දී එය කීවැනියාද සෙවීම (ප්‍රශ්න 4)</div>
+          </div>
+        </div>
+
+        <!-- Grading Legend -->
+        <div class="mb-7 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-700 mb-3">🏅 ශ්‍රේණි සහ වර්ණ පද්ධතිය (ලකුණු 20 බැගින්)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-bold">
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-red-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-red-600 shrink-0"></span>
+              <span class="text-red-700">A — රතු (15–20)</span>
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-orange-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-orange-500 shrink-0"></span>
+              <span class="text-orange-700">B — තැඹිලි (11–14)</span>
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-emerald-200">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 shrink-0"></span>
+              <span class="text-emerald-700">C — කොළ (7–10)</span>
+            </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-300">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-950 shrink-0"></span>
+              <span class="text-slate-900">D — කළු (0–6)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single Attempt Notice -->
+        <div class="mb-6 p-3.5 sm:p-4 rounded-2xl bg-amber-50 border-l-4 border-amber-600 text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong>⚠️ වැදගත් සැලකිය යුතුයි:</strong> එක් සිසුවෙකුට මෙම ප්‍රශ්න පත්‍රය සඳහා ලැබෙන්නේ <strong>එක් අවස්ථාවක් (Single Attempt)</strong> පමණි. ප්‍රශ්න පත්‍රය අවසන් කළ පසු ඔබගේ සහතික පත්‍රය සුරැකෙන අතර, නැවත එම නමින් පිවිසෙන විට සුරැකුණු සහතිකය පෙන්වනු ඇත.
+        </div>
+
+        <!-- Student Name Input Form -->
+        <form id="start-quiz-form" class="space-y-4">
+          <div>
+            <label for="student-name-input" class="block text-sm font-bold text-slate-800 mb-2">
+              සිසුගේ සම්පූර්ණ නම <span class="text-red-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name-input"
+              required
+              autocomplete="name"
+              placeholder="උදා: කවිඳු පෙරේරා"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none text-base font-medium text-slate-900 transition"
+            />
+          </div>
+
+          <div id="already-attempted-box" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm space-y-2.5">
+            <p class="font-bold">🔒 මෙම සිසුවා දැනටමත් ප්‍රශ්න පත්‍රය සම්පූර්ණ කර ඇත.</p>
+            <p id="already-attempted-detail" class="text-red-800"></p>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="view-saved-cert-btn"
+                class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                🏅 සුරැකුණු සහතිකය බලන්න
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div class="text-xs text-slate-500">
+              ප්‍රශ්න 20 • ලකුණු 20 • උපදේශක: <strong>අමිල සම්පත්</strong>
+            </div>
+            <button
+              type="submit"
+              id="start-btn"
+              class="px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 hover:from-amber-700 hover:to-amber-600 text-white font-extrabold text-base shadow-lg shadow-amber-500/25 transition cursor-pointer text-center"
+            >
+              ප්‍රශ්න පත්‍රය ආරම්භ කරන්න →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden space-y-5">
+      <!-- Progress & Topic Header Card -->
+      <div class="bg-white rounded-3xl shadow-md border border-amber-200/80 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="subtopic-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold">
+            උපමාතෘකාව
+          </span>
+          <span id="question-counter" class="text-xs sm:text-sm font-extrabold text-slate-700 bg-slate-100 px-3 py-1 rounded-full">
+            ප්‍රශ්නය 1 / 20
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full gold-shimmer-bar rounded-full transition-all duration-300" style="width: 5%;"></div>
+        </div>
+
+        <!-- Quick Question Navigator Dots -->
+        <div id="question-dots" class="mt-4 flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-amber-200/90 p-6 sm:p-8">
+        <div class="flex items-start gap-3.5 mb-6">
+          <span id="q-number-circle" class="w-10 h-10 rounded-2xl bg-slate-900 text-amber-400 font-extrabold text-base flex items-center justify-center shrink-0 mt-0.5">
+            1
+          </span>
+          <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            ප්‍රශ්නය මෙහි දිස්වේ...
+          </h2>
+        </div>
+
+        <!-- Options List -->
+        <div id="options-container" class="space-y-3"></div>
+
+        <!-- Navigation Buttons -->
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prev-q-btn"
+            onclick="navigateQuestion(-1)"
+            class="px-5 py-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            ← පෙර ප්‍රශ්නය
+          </button>
+
+          <div class="flex items-center gap-3 ml-auto">
+            <button
+              type="button"
+              id="next-q-btn"
+              onclick="navigateQuestion(1)"
+              class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition cursor-pointer"
+            >
+              ඊළඟ ප්‍රශ්නය →
+            </button>
+
+            <button
+              type="button"
+              id="submit-quiz-btn"
+              onclick="confirmAndSubmitQuiz()"
+              class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              ✓ ප්‍රශ්න පත්‍රය භාර දෙන්න
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Confirmation Bar (instead of browser confirm()) -->
+      <div id="submit-confirm-panel" class="hidden bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 sm:p-6 shadow-lg">
+        <h3 class="text-base sm:text-lg font-extrabold text-amber-950 mb-1.5">
+          ප්‍රශ්න පත්‍රය අවසන් කර භාර දීමට ස්ථිරද?
+        </h3>
+        <p id="submit-summary-text" class="text-xs sm:text-sm text-amber-900 mb-4"></p>
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="finalizeQuizSubmission()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer"
+          >
+            ඔව්, භාර දී සහතිකය ලබා ගන්න
+          </button>
+          <button
+            type="button"
+            onclick="hideSubmitConfirm()"
+            class="px-5 py-2.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 font-bold text-sm transition cursor-pointer"
+          >
+            නැත, නැවත පරීක්ෂා කරමි
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GOLDEN CERTIFICATE & RESULTS SCREEN -->
+    <section id="certificate-screen" class="hidden print-only-container space-y-6">
+
+      <!-- Action Toolbar (Hidden when printing) -->
+      <div class="no-print bg-white rounded-3xl shadow-md border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-700">ප්‍රතිඵලය සහ සහතිකය</p>
+          <p id="attempt-lock-note" class="text-xs sm:text-sm text-slate-600 font-medium">
+            මෙම උත්සාහය සාර්ථකව සුරකින ලදී (Single Attempt Recorded).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer"
+          >
+            🖨️ සහතිකය මුද්‍රණය / PDF
+          </button>
+          <button
+            type="button"
+            onclick="shareOnWhatsApp()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer"
+          >
+            📲 WhatsApp බෙදාගන්න
+          </button>
+          <button
+            type="button"
+            onclick="returnToStartScreen()"
+            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm transition cursor-pointer"
+          >
+            මුල් පිටුවට
+          </button>
+        </div>
+      </div>
+
+      <!-- GOLDEN CERTIFICATE -->
+      <div id="golden-certificate" class="gold-certificate-frame rounded-3xl p-6 sm:p-10 md:p-12">
+        <div class="gold-shimmer-bar h-2 w-full rounded-full mb-6"></div>
+
+        <!-- Certificate Top Banner -->
+        <div class="text-center border-b-2 border-amber-300/80 pb-6 mb-7">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-900 text-xs sm:text-sm font-extrabold mb-3">
+            <span>👑</span>
+            <span>8 ශ්‍රේණිය ගණිතය • පළමු පාඩම: සංඛ්‍යා රටා</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-950 tracking-tight mb-2">
+            රන්වන් සහතික පත්‍රය
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-amber-800">
+            Online ගණිත ප්‍රශ්න පත්‍රය සාර්ථකව සම්පූර්ණ කිරීම වෙනුවෙන් පිරිනැමේ
+          </p>
+        </div>
+
+        <!-- Recipient & Score Core Section -->
+        <div class="text-center mb-8">
+          <p class="text-xs sm:text-sm text-slate-600 font-medium mb-1.5">
+            මෙම සහතිකය පිරිනමනු ලබන්නේ
+          </p>
+          <div id="cert-student-name" class="text-2xl sm:text-4xl font-extrabold text-slate-900 py-2 px-6 inline-block border-b-2 border-dashed border-amber-500 mb-4">
+            සිසුගේ නම
+          </div>
+          <p class="text-xs sm:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed">
+            8 ශ්‍රේණිය ගණිතය විෂය යටතේ <strong>“සංඛ්‍යා රටා”</strong> පාඩමට අදාළ ප්‍රශ්න 20 කින් සමන්විත Online ප්‍රශ්න පත්‍රයට පෙනී සිට ලබාගත් ප්‍රතිඵලය පහත පරිදි වේ:
+          </p>
+        </div>
+
+        <!-- Marks, Percentage & Color Grade Badge Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <!-- Marks Card -->
+          <div class="bg-white/90 rounded-2xl p-4 border border-amber-300/80 text-center shadow-sm">
+            <div class="text-xs font-bold text-slate-500 mb-1">ලබාගත් ලකුණු</div>
+            <div id="cert-score" class="text-2xl sm:text-3xl font-extrabold text-amber-900">0 / 20</div>
+          </div>
+
+          <!-- Percentage Card -->
+          <div class="bg-white/90 rounded-2xl p-4 border border-amber-300/80 text-center shadow-sm">
+            <div class="text-xs font-bold text-slate-500 mb-1">ප්‍රතිශතය</div>
+            <div id="cert-percentage" class="text-2xl sm:text-3xl font-extrabold text-amber-900">0%</div>
+          </div>
+
+          <!-- Grade & Color Badge Card -->
+          <div id="cert-grade-box" class="rounded-2xl p-4 border-2 text-center shadow-sm flex flex-col items-center justify-center">
+            <div class="text-xs font-bold opacity-85 mb-1">ශ්‍රේණිය හා වර්ණය</div>
+            <div class="flex items-center justify-center gap-2.5">
+              <span id="cert-grade-dot" class="w-4 h-4 rounded-full inline-block ring-2 ring-white shadow"></span>
+              <span id="cert-grade-label" class="text-xl sm:text-2xl font-extrabold">A — රතු</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtopic Breakdown -->
+        <div class="bg-white/85 rounded-2xl p-4 sm:p-5 border border-amber-200/90 mb-8">
+          <h3 class="text-xs sm:text-sm font-extrabold text-amber-950 mb-3">
+            📊 උපමාතෘකා අනුව ලකුණු විශ්ලේෂණය (එක් උපමාතෘකාවකට ලකුණු 4 බැගින්)
+          </h3>
+          <div id="cert-subtopic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs"></div>
+        </div>
+
+        <!-- Verification & Instructor Footer -->
+        <div class="pt-6 border-t-2 border-amber-300/80 grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+          <!-- Verification Box with Required Phone Number & Instructor -->
+          <div class="bg-amber-100/70 border border-amber-400/80 rounded-2xl p-4 space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
+              ✅ සනාථ කිරීමේ විස්තර (Verification)
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-900">
+              උපදේශක / ගුරුතුමා: <span class="text-amber-950">අමිල සම්පත්</span>
+            </p>
+            <p class="text-xs sm:text-sm font-extrabold text-amber-950">
+              0718381690 අංකයට කළ බවට සනාථය: <span class="underline decoration-amber-600">0718381690</span>
+            </p>
+            <p class="text-xs text-slate-700">
+              දිනය: <span id="cert-date" class="font-bold"></span>
+            </p>
+          </div>
+
+          <!-- Signature Block -->
+          <div class="text-center md:text-right space-y-1">
+            <div class="text-lg sm:text-xl font-extrabold text-amber-950">අමිල සම්පත්</div>
+            <div class="text-xs font-bold text-slate-600">8 ශ්‍රේණිය ගණිතය — සංඛ්‍යා රටා ප්‍රශ්න පත්‍රය</div>
+            <div class="text-xs font-extrabold text-amber-800">සනාථ අංකය: 0718381690</div>
+          </div>
+        </div>
+
+        <div class="gold-shimmer-bar h-2 w-full rounded-full mt-7"></div>
+      </div>
+
+      <!-- Optional Answer Review Accordion / Toggle -->
+      <div class="no-print bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">පිළිතුරු සමාලෝචනය (Answer Review)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">ඔබ ලබාදුන් පිළිතුරු සහ නිවැරදි පිළිතුරු පරීක්ෂා කරන්න.</p>
+          </div>
+          <button
+            type="button"
+            id="toggle-review-btn"
+            onclick="toggleAnswerReview()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer"
+          >
+            පිළිතුරු පෙන්වන්න
+          </button>
+        </div>
+        <div id="answer-review-list" class="hidden mt-5 space-y-3 border-t border-slate-100 pt-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Grade 8 Mathematics - Lesson 1: සංඛ්‍යා රටා (Number Patterns)
+     * 20 Questions (4 questions per subtopic across 5 subtopics)
+     */
+    const QUIZ_QUESTIONS = [
+      // ==========================================
+      // SUBTOPIC 1: පද අතර වෙනස සෙවීම (4 Questions)
+      // ==========================================
+      {
+        id: 1,
+        subtopicIndex: 0,
+        subtopicName: "1. පද අතර වෙනස සෙවීම",
+        question: "5, 9, 13, 17, ... යන සංඛ්‍යා රටාවේ යාබද පද අතර වෙනස කීයද?",
+        options: ["3", "4", "5", "8"],
+        correctIndex: 1,
+        explanation: "9 - 5 = 4, 13 - 9 = 4, 17 - 13 = 4. එබැවින් පද අතර වෙනස 4 වේ."
+      },
+      {
+        id: 2,
+        subtopicIndex: 0,
+        subtopicName: "1. පද අතර වෙනස සෙවීම",
+        question: "24, 21, 18, 15, ... රටාවේ පද අතර වෙනස කුමක්ද?",
+        options: ["+3", "-3", "+6", "-6"],
+        correctIndex: 1,
+        explanation: "21 - 24 = -3, 18 - 21 = -3. සංඛ්‍යා 3 බැගින් අඩු වන බැවින් වෙනස -3 වේ."
+      },
+      {
+        id: 3,
+        subtopicIndex: 0,
+        subtopicName: "1. පද අතර වෙනස සෙවීම",
+        question: "12, 19, 26, 33, ... සංඛ්‍යා රටාවේ පද අතර වෙනස සොයන්න.",
+        options: ["6", "7", "8", "9"],
+        correctIndex: 1,
+        explanation: "19 - 12 = 7 සහ 26 - 19 = 7. පද අතර වෙනස 7 වේ."
+      },
+      {
+        id: 4,
+        subtopicIndex: 0,
+        subtopicName: "1. පද අතර වෙනස සෙවීම",
+        question: "100, 92, 84, 76, ... යන රටාවේ පද අතර වෙනස කීයද?",
+        options: ["-8", "+8", "-12", "-16"],
+        correctIndex: 0,
+        explanation: "92 - 100 = -8, 84 - 92 = -8. පද අතර වෙනස -8 වේ."
+      },
+
+      // =========================================================================
+      // SUBTOPIC 2: පළමු පදය හා පද අතර වෙනස දී රටාවේ මුල් පද 4 සෙවීම (4 Questions)
+      // =========================================================================
+      {
+        id: 5,
+        subtopicIndex: 1,
+        subtopicName: "2. පළමු පදය හා වෙනස දී මුල් පද 4 සෙවීම",
+        question: "පළමු පදය 3 සහ පද අතර වෙනස 5 වන සංඛ්‍යා රටාවේ මුල් පද 4 කුමක්ද?",
+        options: ["3, 8, 13, 18", "3, 5, 8, 11", "5, 8, 11, 14", "3, 15, 75, 375"],
+        correctIndex: 0,
+        explanation: "1 වන පදය = 3; 2 වන පදය = 3 + 5 = 8; 3 වන පදය = 8 + 5 = 13; 4 වන පදය = 13 + 5 = 18."
+      },
+      {
+        id: 6,
+        subtopicIndex: 1,
+        subtopicName: "2. පළමු පදය හා වෙනස දී මුල් පද 4 සෙවීම",
+        question: "පළමු පදය 10 සහ පද අතර වෙනස 6 වන රටාවේ මුල් පද 4 සොයන්න.",
+        options: ["10, 14, 18, 22", "10, 16, 22, 28", "6, 16, 26, 36", "10, 20, 30, 40"],
+        correctIndex: 1,
+        explanation: "10, 10+6=16, 16+6=22, 22+6=28 → 10, 16, 22, 28."
+      },
+      {
+        id: 7,
+        subtopicIndex: 1,
+        subtopicName: "2. පළමු පදය හා වෙනස දී මුල් පද 4 සෙවීම",
+        question: "පළමු පදය 20 සහ පද අතර වෙනස -4 වන සංඛ්‍යා රටාවේ මුල් පද 4 කුමක්ද?",
+        options: ["20, 24, 28, 32", "20, 16, 12, 8", "20, 15, 10, 5", "-4, 16, 12, 8"],
+        correctIndex: 1,
+        explanation: "20, 20-4=16, 16-4=12, 12-4=8 → 20, 16, 12, 8."
+      },
+      {
+        id: 8,
+        subtopicIndex: 1,
+        subtopicName: "2. පළමු පදය හා වෙනස දී මුල් පද 4 සෙවීම",
+        question: "පළමු පදය 7 සහ පද අතර වෙනස 9 වන රටාවේ මුල් පද 4 කුමක්ද?",
+        options: ["7, 16, 25, 34", "7, 14, 21, 28", "9, 16, 23, 30", "7, 18, 29, 40"],
+        correctIndex: 0,
+        explanation: "7, 7+9=16, 16+9=25, 25+9=34 → 7, 16, 25, 34."
+      },
+
+      // =========================================================================
+      // SUBTOPIC 3: ගුණාකාරවල / රටාවේ සාධාරණ පදය සෙවීම (4 Questions)
+      // =========================================================================
+      {
+        id: 9,
+        subtopicIndex: 2,
+        subtopicName: "3. ගුණාකාරවල සාධාරණ පදය සෙවීම",
+        question: "4, 8, 12, 16, ... (4 හි ගුණාකාර) රටාවේ n වැනි පදය (සාධාරණ පදය) කුමක්ද?",
+        options: ["n + 4", "4n", "4n + 1", "n - 4"],
+        correctIndex: 1,
+        explanation: "4 හි ගුණාකාර රටාවේ n වැනි පදය 4n වේ (n=1 විට 4, n=2 විට 8)."
+      },
+      {
+        id: 10,
+        subtopicIndex: 2,
+        subtopicName: "3. ගුණාකාරවල සාධාරණ පදය සෙවීම",
+        question: "7, 14, 21, 28, ... (7 හි ගුණාකාර) රටාවේ සාධාරණ පදය සොයන්න.",
+        options: ["7 + n", "14n", "7n", "7n - 1"],
+        correctIndex: 2,
+        explanation: "7 හි ගුණාකාරවල සාධාරණ පදය 7n වේ."
+      },
+      {
+        id: 11,
+        subtopicIndex: 2,
+        subtopicName: "3. ගුණාකාරවල සාධාරණ පදය සෙවීම",
+        question: "6, 11, 16, 21, ... යන සංඛ්‍යා රටාවේ සාධාරණ පදය (n වැනි පදය) කුමක්ද?",
+        options: ["5n + 1", "6n - 1", "5n - 1", "6n + 1"],
+        correctIndex: 0,
+        explanation: "පද අතර වෙනස 5 බැවින් 5n ලියා, n=1 විට 6 ලැබීමට 1 එකතු කරයි → 5n + 1."
+      },
+      {
+        id: 12,
+        subtopicIndex: 2,
+        subtopicName: "3. ගුණාකාරවල සාධාරණ පදය සෙවීම",
+        question: "2, 5, 8, 11, ... යන රටාවේ සාධාරණ පදය කුමක්ද?",
+        options: ["2n + 1", "3n + 1", "3n - 1", "2n + 3"],
+        correctIndex: 2,
+        explanation: "වෙනස 3 වේ. n=1 විට 3(1)-1 = 2; n=2 විට 3(2)-1 = 5. එබැවින් සාධාරණ පදය 3n - 1 වේ."
+      },
+
+      // =========================================================================
+      // SUBTOPIC 4: සාධාරණ පදය දී ගුණාකාරය / පදය සෙවීම (4 Questions)
+      // =========================================================================
+      {
+        id: 13,
+        subtopicIndex: 3,
+        subtopicName: "4. සාධාරණ පදය දී පදය සෙවීම",
+        question: "රටාවක සාධාරණ පදය 6n නම්, එහි 8 වැනි පදය (8 වැනි ගුණාකාරය) කීයද?",
+        options: ["14", "42", "48", "54"],
+        correctIndex: 2,
+        explanation: "n = 8 ආදේශ කළ විට: 6 × 8 = 48."
+      },
+      {
+        id: 14,
+        subtopicIndex: 3,
+        subtopicName: "4. සාධාරණ පදය දී පදය සෙවීම",
+        question: "සාධාරණ පදය 9n වන රටාවේ 5 වැනි පදය සොයන්න.",
+        options: ["14", "36", "45", "54"],
+        correctIndex: 2,
+        explanation: "n = 5 විට: 9 × 5 = 45."
+      },
+      {
+        id: 15,
+        subtopicIndex: 3,
+        subtopicName: "4. සාධාරණ පදය දී පදය සෙවීම",
+        question: "රටාවක n වැනි පදය 4n + 3 නම්, එහි 6 වැනි පදය කීයද?",
+        options: ["24", "27", "28", "30"],
+        correctIndex: 1,
+        explanation: "n = 6 විට: (4 × 6) + 3 = 24 + 3 = 27."
+      },
+      {
+        id: 16,
+        subtopicIndex: 3,
+        subtopicName: "4. සාධාරණ පදය දී පදය සෙවීම",
+        question: "සාධාරණ පදය 5n - 2 වන රටාවේ 10 වැනි පදය කුමක්ද?",
+        options: ["48", "50", "52", "43"],
+        correctIndex: 0,
+        explanation: "n = 10 විට: (5 × 10) - 2 = 50 - 2 = 48."
+      },
+
+      // =========================================================================
+      // SUBTOPIC 5: සාධාරණ පදය හා පදයක් දී එය කීවැනියාද සෙවීම (4 Questions)
+      // =========================================================================
+      {
+        id: 17,
+        subtopicIndex: 4,
+        subtopicName: "5. පදය දී එය කීවැනියාද සෙවීම",
+        question: "සාධාරණ පදය 5n වන රටාවේ 35 යන පදය පිහිටන්නේ කීවැනි තැනද?",
+        options: ["5 වැනි පදය", "6 වැනි පදය", "7 වැනි පදය", "8 වැනි පදය"],
+        correctIndex: 2,
+        explanation: "5n = 35 → n = 35 ÷ 5 = 7. එබැවින් 35 යනු 7 වැනි පදයයි."
+      },
+      {
+        id: 18,
+        subtopicIndex: 4,
+        subtopicName: "5. පදය දී එය කීවැනියාද සෙවීම",
+        question: "රටාවක සාධාරණ පදය 8n නම්, 64 යනු එම රටාවේ කීවැනි පදයද?",
+        options: ["7 වැනි", "8 වැනි", "9 වැනි", "12 වැනි"],
+        correctIndex: 1,
+        explanation: "8n = 64 → n = 64 ÷ 8 = 8. එය 8 වැනි පදය වේ."
+      },
+      {
+        id: 19,
+        subtopicIndex: 4,
+        subtopicName: "5. පදය දී එය කීවැනියාද සෙවීම",
+        question: "සාධාරණ පදය 3n + 1 වන රටාවේ 22 යන අගය ඇති පදය කීවැනියාද?",
+        options: ["6 වැනි", "7 වැනි", "8 වැනි", "9 වැනි"],
+        correctIndex: 1,
+        explanation: "3n + 1 = 22 → 3n = 21 → n = 7. එය 7 වැනි පදයයි."
+      },
+      {
+        id: 20,
+        subtopicIndex: 4,
+        subtopicName: "5. පදය දී එය කීවැනියාද සෙවීම",
+        question: "රටාවක n වැනි පදය 4n - 2 නම්, 38 යනු කීවැනි පදයද?",
+        options: ["8 වැනි", "9 වැනි", "10 වැනි", "11 වැනි"],
+        correctIndex: 2,
+        explanation: "4n - 2 = 38 → 4n = 40 → n = 10. එය 10 වැනි පදය වේ."
+      }
+    ];
+
+    // LocalStorage key prefix for single-attempt tracking per normalized student name
+    const STORAGE_PREFIX = "g8_math_patterns_attempt_v1_";
+
+    // Application State
+    let state = {
+      studentName: "",
+      currentQuestionIndex: 0,
+      answers: Array(QUIZ_QUESTIONS.length).fill(null),
+      latestResult: null
+    };
+
+    // Sinhala option letters
+    const OPTION_LABELS = ["අ", "ආ", "ඇ", "ඈ"];
+
+    /**
+     * Normalize student name for consistent single-attempt key lookup
+     */
+    function normalizeStudentKey(name) {
+      return STORAGE_PREFIX + name.trim().toLowerCase().replace(/\s+/g, "_");
+    }
+
+    /**
+     * Show non-blocking toast notification
+     */
+    function showToast(message, type = "info") {
+      const banner = document.getElementById("toast-banner");
+      const inner = document.getElementById("toast-inner");
+      const msgEl = document.getElementById("toast-message");
+
+      msgEl.textContent = message;
+      inner.className = "rounded-2xl px-4 py-3.5 shadow-xl border text-sm font-semibold flex items-start justify-between gap-3 ";
+      if (type === "error") {
+        inner.className += "bg-red-900 text-white border-red-700";
+      } else if (type === "success") {
+        inner.className += "bg-emerald-900 text-white border-emerald-700";
+      } else {
+        inner.className += "bg-slate-900 text-white border-slate-700";
+      }
+
+      banner.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        hideToast();
+      }, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById("toast-banner").classList.add("hidden");
+    }
+
+    /**
+     * Check if a student name already has a saved attempt in localStorage
+     */
+    function getSavedAttempt(name) {
+      try {
+        const raw = localStorage.getItem(normalizeStudentKey(name));
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        console.error("Storage read error:", err);
+        return null;
+      }
+    }
+
+    /**
+     * Save completed attempt to localStorage to enforce single attempt
+     */
+    function saveAttempt(record) {
+      try {
+        localStorage.setItem(normalizeStudentKey(record.studentName), JSON.stringify(record));
+      } catch (err) {
+        console.error("Storage save error:", err);
+      }
+    }
+
+    /**
+     * Monitor input on start screen for already-attempted students
+     */
+    document.getElementById("student-name-input").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      const box = document.getElementById("already-attempted-box");
+      const detail = document.getElementById("already-attempted-detail");
+      const startBtn = document.getElementById("start-btn");
+      const viewBtn = document.getElementById("view-saved-cert-btn");
+
+      if (!val) {
+        box.classList.add("hidden");
+        startBtn.disabled = false;
+        startBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        return;
+      }
+
+      const existing = getSavedAttempt(val);
+      if (existing) {
+        box.classList.remove("hidden");
+        detail.textContent = `ලකුණු: ${existing.score}/20 (${existing.percentage}%) • ශ්‍රේණිය: ${existing.gradeText} • දිනය: ${existing.dateFormatted}`;
+        startBtn.disabled = true;
+        startBtn.classList.add("opacity-50", "cursor-not-allowed");
+        viewBtn.onclick = () => {
+          state.latestResult = existing;
+          state.studentName = existing.studentName;
+          renderCertificate(existing, true);
+        };
+      } else {
+        box.classList.add("hidden");
+        startBtn.disabled = false;
+        startBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+    });
+
+    /**
+     * Start Quiz Form Submission
+     */
+    document.getElementById("start-quiz-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("student-name-input");
+      const name = input.value.trim();
+
+      if (!name) {
+        showToast("කරුණාකර සිසුගේ නම ඇතුළත් කරන්න.", "error");
+        input.focus();
+        return;
+      }
+
+      const existing = getSavedAttempt(name);
+      if (existing) {
+        showToast("මෙම නමින් ප්‍රශ්න පත්‍රය දැනටමත් සම්පූර්ණ කර ඇත. සුරැකුණු සහතිකය පෙන්වයි.", "error");
+        state.latestResult = existing;
+        state.studentName = existing.studentName;
+        renderCertificate(existing, true);
+        return;
+      }
+
+      state.studentName = name;
+      state.currentQuestionIndex = 0;
+      state.answers = Array(QUIZ_QUESTIONS.length).fill(null);
+
+      updateHeaderPill(name);
+      switchScreen("quiz-screen");
+      renderQuestion();
+      showToast(`ආයුබෝවන් ${name}! ප්‍රශ්න පත්‍රය ආරම්භ විය.`, "success");
+    });
+
+    function updateHeaderPill(name) {
+      const pill = document.getElementById("header-status-pill");
+      const nameSpan = document.getElementById("header-student-name");
+      if (name) {
+        nameSpan.textContent = name;
+        pill.classList.remove("hidden");
+        pill.classList.add("flex");
+      } else {
+        pill.classList.add("hidden");
+        pill.classList.remove("flex");
+      }
+    }
+
+    function switchScreen(activeId) {
+      ["start-screen", "quiz-screen", "certificate-screen"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === activeId) {
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Render Current Question & Navigator Dots
+     */
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[state.currentQuestionIndex];
+      const total = QUIZ_QUESTIONS.length;
+      const idx = state.currentQuestionIndex;
+
+      document.getElementById("subtopic-badge").textContent = q.subtopicName;
+      document.getElementById("question-counter").textContent = `ප්‍රශ්නය ${idx + 1} / ${total}`;
+      document.getElementById("q-number-circle").textContent = q.id;
+      document.getElementById("question-text").textContent = q.question;
+
+      const pct = Math.round(((idx + 1) / total) * 100);
+      document.getElementById("progress-bar-fill").style.width = `${pct}%`;
+
+      // Render Question Dots
+      const dotsContainer = document.getElementById("question-dots");
+      dotsContainer.innerHTML = "";
+      QUIZ_QUESTIONS.forEach((item, i) => {
+        const isCurrent = i === idx;
+        const isAnswered = state.answers[i] !== null;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+        btn.setAttribute("aria-label", `ප්‍රශ්නය ${i + 1}`);
+        btn.className = "w-7 h-7 rounded-lg text-xs font-extrabold transition cursor-pointer ";
+
+        if (isCurrent) {
+          btn.className += "bg-amber-600 text-white ring-2 ring-amber-300";
+        } else if (isAnswered) {
+          btn.className += "bg-emerald-100 text-emerald-900 border border-emerald-300";
+        } else {
+          btn.className += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+
+        btn.addEventListener("click", () => {
+          state.currentQuestionIndex = i;
+          hideSubmitConfirm();
+          renderQuestion();
+        });
+        dotsContainer.appendChild(btn);
+      });
+
+      // Render Options
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach((optText, optIdx) => {
+        const selected = state.answers[idx] === optIdx;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className =
+          "option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 cursor-pointer " +
+          (selected
+            ? "border-amber-600 bg-amber-50/90 shadow-sm"
+            : "border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50/30");
+
+        const badge = document.createElement("span");
+        badge.className =
+          "w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 " +
+          (selected
+            ? "bg-amber-600 text-white"
+            : "bg-slate-100 text-slate-700");
+        badge.textContent = OPTION_LABELS[optIdx] || (optIdx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "text-sm sm:text-base font-bold text-slate-900 flex-1";
+        textSpan.textContent = optText;
+
+        const checkSpan = document.createElement("span");
+        checkSpan.className = "text-amber-600 font-extrabold text-lg " + (selected ? "opacity-100" : "opacity-0");
+        checkSpan.textContent = "✓";
+
+        card.appendChild(badge);
+        card.appendChild(textSpan);
+        card.appendChild(checkSpan);
+
+        card.addEventListener("click", () => {
+          state.answers[idx] = optIdx;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(card);
+      });
+
+      // Prev / Next / Submit button states
+      document.getElementById("prev-q-btn").disabled = idx === 0;
+      const nextBtn = document.getElementById("next-q-btn");
+      const submitBtn = document.getElementById("submit-quiz-btn");
+
+      if (idx === total - 1) {
+        nextBtn.classList.add("hidden");
+        submitBtn.classList.remove("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        submitBtn.classList.add("hidden");
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = state.currentQuestionIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUIZ_QUESTIONS.length) {
+        state.currentQuestionIndex = nextIdx;
+        hideSubmitConfirm();
+        renderQuestion();
+      }
+    }
+
+    function confirmAndSubmitQuiz() {
+      const answeredCount = state.answers.filter((a) => a !== null).length;
+      const unansweredCount = QUIZ_QUESTIONS.length - answeredCount;
+      const panel = document.getElementById("submit-confirm-panel");
+      const summary = document.getElementById("submit-summary-text");
+
+      if (unansweredCount > 0) {
+        summary.textContent = `ඔබ ප්‍රශ්න ${answeredCount} කට පිළිතුරු සපයා ඇති අතර, තවත් ප්‍රශ්න ${unansweredCount} කට පිළිතුරු සපයා නොමැත. එසේ වුවද භාර දීමට අවශ්‍යද?`;
+      } else {
+        summary.textContent = `ඔබ සියලුම ප්‍රශ්න 20 සඳහා පිළිතුරු සපයා අවසන්. දැන් ලකුණු ගණනය කර රන්වන් සහතික පත්‍රය සකස් කෙරේ.`;
+      }
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideSubmitConfirm() {
+      document.getElementById("submit-confirm-panel").classList.add("hidden");
+    }
+
+    /**
+     * Grade Tier Calculation according to specification:
+     * A — රතු (Red): 75%–100% (15–20 marks)
+     * B — තැඹිලි (Orange): 55%–74% (11–14 marks)
+     * C — කොළ (Green): 35%–54% (7–10 marks)
+     * D — කළු (Black): below 35% (0–6 marks)
+     */
+    function calculateGradeTier(score, total) {
+      const percentage = Math.round((score / total) * 100);
+      if (percentage >= 75) {
+        return {
+          grade: "A",
+          colorName: "රතු",
+          gradeText: "A — රතු",
+          percentage,
+          dotClass: "bg-red-600",
+          boxClass: "bg-red-50 border-red-500 text-red-900"
+        };
+      }
+      if (percentage >= 55) {
+        return {
+          grade: "B",
+          colorName: "තැඹිලි",
+          gradeText: "B — තැඹිලි",
+          percentage,
+          dotClass: "bg-orange-500",
+          boxClass: "bg-orange-50 border-orange-500 text-orange-950"
+        };
+      }
+      if (percentage >= 35) {
+        return {
+          grade: "C",
+          colorName: "කොළ",
+          gradeText: "C — කොළ",
+          percentage,
+          dotClass: "bg-emerald-600",
+          boxClass: "bg-emerald-50 border-emerald-600 text-emerald-950"
+        };
+      }
+      return {
+        grade: "D",
+        colorName: "කළු",
+        gradeText: "D — කළු",
+        percentage,
+        dotClass: "bg-slate-950",
+        boxClass: "bg-slate-200 border-slate-900 text-slate-950"
+      };
+    }
+
+    /**
+     * Finalize quiz, compute score & subtopic scores, save single attempt, and show certificate
+     */
+    function finalizeQuizSubmission() {
+      let score = 0;
+      const subtopicScores = [0, 0, 0, 0, 0];
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.answers[idx] === q.correctIndex) {
+          score += 1;
+          subtopicScores[q.subtopicIndex] += 1;
+        }
+      });
+
+      const total = QUIZ_QUESTIONS.length;
+      const tier = calculateGradeTier(score, total);
+      const now = new Date();
+      const dateFormatted = now.toLocaleDateString("si-LK", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const record = {
+        studentName: state.studentName,
+        score,
+        total,
+        percentage: tier.percentage,
+        grade: tier.grade,
+        colorName: tier.colorName,
+        gradeText: tier.gradeText,
+        subtopicScores,
+        answers: [...state.answers],
+        dateFormatted,
+        teacher: "අමිල සම්පත්",
+        verificationPhone: "0718381690",
+        completedAt: now.toISOString()
+      };
+
+      saveAttempt(record);
+      state.latestResult = record;
+      hideSubmitConfirm();
+      renderCertificate(record, false);
+      showToast("ප්‍රශ්න පත්‍රය සාර්ථකව භාර දෙන ලදී! ඔබගේ රන්වන් සහතිකය සූදානම්.", "success");
+    }
+
+    /**
+     * Render Golden Certificate & Review Data
+     */
+    function renderCertificate(record, isFromSavedHistory) {
+      const tier = calculateGradeTier(record.score, record.total);
+
+      document.getElementById("cert-student-name").textContent = record.studentName;
+      document.getElementById("cert-score").textContent = `${record.score} / ${record.total}`;
+      document.getElementById("cert-percentage").textContent = `${record.percentage}%`;
+      document.getElementById("cert-date").textContent = record.dateFormatted;
+
+      const gradeBox = document.getElementById("cert-grade-box");
+      gradeBox.className = `rounded-2xl p-4 border-2 text-center shadow-sm flex flex-col items-center justify-center ${tier.boxClass}`;
+
+      const gradeDot = document.getElementById("cert-grade-dot");
+      gradeDot.className = `w-4 h-4 rounded-full inline-block ring-2 ring-white shadow ${tier.dotClass}`;
+
+      document.getElementById("cert-grade-label").textContent = record.gradeText;
+
+      document.getElementById("attempt-lock-note").textContent = isFromSavedHistory
+        ? "මෙම සිසුවාගේ පෙර සුරැකුණු තනි උත්සාහයේ සහතිකය පෙන්වයි."
+        : "මෙම උත්සාහය සාර්ථකව සුරකින ලදී (Single Attempt Recorded).";
+
+      // Subtopic breakdown grid
+      const subtopicTitles = [
+        "1. පද අතර වෙනස",
+        "2. මුල් පද 4",
+        "3. සාධාරණ පදය",
+        "4. පදය සෙවීම",
+        "5. කීවැනියාද"
+      ];
+      const breakdownEl = document.getElementById("cert-subtopic-breakdown");
+      breakdownEl.innerHTML = "";
+      subtopicTitles.forEach((title, i) => {
+        const sVal = (record.subtopicScores && record.subtopicScores[i] !== undefined)
+          ? record.subtopicScores[i]
+          : 0;
+        const item = document.createElement("div");
+        item.className = "p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-center";
+        item.innerHTML = `<div class="font-bold text-slate-700 mb-0.5">${title}</div><div class="font-extrabold text-amber-900 text-sm">${sVal} / 4</div>`;
+        breakdownEl.appendChild(item);
+      });
+
+      // Reset review section closed on fresh display
+      const reviewList = document.getElementById("answer-review-list");
+      const toggleBtn = document.getElementById("toggle-review-btn");
+      reviewList.classList.add("hidden");
+      toggleBtn.textContent = "පිළිතුරු පෙන්වන්න";
+      buildAnswerReview(record);
+
+      switchScreen("certificate-screen");
+    }
+
+    /**
+     * Build detailed answer review items
+     */
+    function buildAnswerReview(record) {
+      const container = document.getElementById("answer-review-list");
+      container.innerHTML = "";
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const userAns = record.answers ? record.answers[idx] : null;
+        const isCorrect = userAns === q.correctIndex;
+
+        const row = document.createElement("div");
+        row.className =
+          "p-4 rounded-2xl border " +
+          (isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-red-50/50 border-red-200");
+
+        const userAnswerText =
+          userAns !== null && q.options[userAns] !== undefined
+            ? `${OPTION_LABELS[userAns]}. ${q.options[userAns]}`
+            : "පිළිතුරු සපයා නැත";
+        const correctAnswerText = `${OPTION_LABELS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-slate-500">${q.subtopicName} • ප්‍රශ්නය ${q.id}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-emerald-600 text-white" : "bg-red-600 text-white"}">
+              ${isCorrect ? "✓ නිවැරදියි (1)" : "✕ වැරදියි (0)"}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mb-2">${q.question}</p>
+          <div class="text-xs space-y-1">
+            <p><strong class="text-slate-700">ඔබගේ පිළිතුර:</strong> <span class="${isCorrect ? "text-emerald-800 font-bold" : "text-red-800 font-bold"}">${userAnswerText}</span></p>
+            <p><strong class="text-slate-700">නිවැරදි පිළිතුර:</strong> <span class="text-emerald-900 font-bold">${correctAnswerText}</span></p>
+            <p class="text-slate-600 pt-1">💡 ${q.explanation}</p>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleAnswerReview() {
+      const list = document.getElementById("answer-review-list");
+      const btn = document.getElementById("toggle-review-btn");
+      const willShow = list.classList.contains("hidden");
+      if (willShow) {
+        list.classList.remove("hidden");
+        btn.textContent = "පිළිතුරු සඟවන්න";
+      } else {
+        list.classList.add("hidden");
+        btn.textContent = "පිළිතුරු පෙන්වන්න";
+      }
+    }
+
+    /**
+     * Share summary via WhatsApp
+     */
+    function shareOnWhatsApp() {
+      const r = state.latestResult;
+      if (!r) return;
+
+      const text =
+        `🏅 *8 ශ්‍රේණිය ගණිතය — සංඛ්‍යා රටා (රන්වන් සහතිකය)*\n` +
+        `👤 සිසුවාගේ නම: *${r.studentName}*\n` +
+        `📊 ලකුණු: *${r.score} / ${r.total} (${r.percentage}%)*\n` +
+        `🎨 ශ්‍රේණිය හා වර්ණය: *${r.gradeText}*\n` +
+        `📅 දිනය: ${r.dateFormatted}\n` +
+        `👨‍🏫 උපදේශක: ${r.teacher}\n` +
+        `✅ 0718381690 අංකයට කළ බවට සනාථය: ${r.verificationPhone}`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /**
+     * Return to start screen while keeping single-attempt lock active
+     */
+    function returnToStartScreen() {
+      document.getElementById("student-name-input").value = "";
+      document.getElementById("already-attempted-box").classList.add("hidden");
+      const startBtn = document.getElementById("start-btn");
+      startBtn.disabled = false;
+      startBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      updateHeaderPill("");
+      switchScreen("start-screen");
+    }
+  </script>
+</body>
+</html>
